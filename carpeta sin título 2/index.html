@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>OLIVIA</title>
+        <meta name="theme-color" content="#000000">
+        <meta property="og:title" content="OLIVIA - Restaurante">
+        <meta property="og:description" content="Experiencia gastronómica elegante. Menú demo interactivo.">
+        <!-- iOS PWA and formatting -->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="format-detection" content="telephone=no">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <!-- Preload fonts for better performance -->
+        <link rel="preload" href="FUENTES/DroidSerif-Bold.ttf" as="font" type="font/ttf" crossorigin>
+        <link rel="preload" href="FUENTES/LinLibertine_RZ.ttf" as="font" type="font/ttf" crossorigin>
+        <style>
+            @font-face {
+                font-family: 'DroidSerifBold';
+                src: url('FUENTES/DroidSerif-Bold.ttf') format('truetype');
+                font-weight: bold;
+                font-style: normal;
+            }
+        </style>
+    </head>
+    <body>
+    <video autoplay muted loop playsinline webkit-playsinline preload="metadata" id="body-background">
+        <source src="VIDEOS/04.mp4" type="video/mp4">
+    </video>
+    <!-- Barra de navegación -->
+    <nav class="navbar hidden" id="navbar">
+        <div class="navbar-logo">OLIVIA</div>
+        <div class="navbar-menu">
+            <button class="share-toggle" id="share-button" type="button" aria-label="Compartir" title="Compartir">↗</button>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="dropdown-menu">☰</button>
+            <div class="dropdown-menu hidden" id="dropdown-menu">
+                <div class="dropdown-item" data-action="inicio">INICIO</div>
+                <div class="dropdown-item" data-action="reservas">RESERVAS</div>
+                <div class="dropdown-item" data-action="ubicacion">UBICACION</div>
+                <div class="dropdown-item" data-action="informacion">INFORMACION</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pantalla inicial -->
+    <main class="center-container" id="welcome-screen">
+        <div id="welcome-clock" class="welcome-clock" aria-label="Reloj">00:00:00</div>
+        <video autoplay muted loop playsinline webkit-playsinline preload="metadata" id="background-video">
+            <source src="VIDEOS/03.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+        <h1 class="main-title" style="font-family: 'DroidSerifBold'; color: black;">OLIVIA</h1>
+        <p class="subtitle" id="continue-button">presiona para continuar</p>
+    </main>
+
+    <!-- Pantalla del menú -->
+    <main class="center-container hidden" id="menu-screen">
+        <button class="menu-button" type="button">ENTRADAS</button>
+        <button class="menu-button" type="button">PIZZAS</button>
+        <button class="menu-button" type="button">SANDWICHES</button>
+        <button class="menu-button" type="button">BEBIDAS</button>
+        <button class="menu-button" type="button">OLIVIA RESTAURANTE</button>
+    </main>
+
+    <!-- Pantalla de entradas -->
+    <main class="center-container hidden" id="entradas-screen">
+        <div class="list-item" data-description="Papas delgadas, aceite de trufa, parmesano, cebollín, salsa de ajo." data-image="ENTRADAS/01.jpg" data-chef="true">
+            <span class="item-name">Papas trufadas</span>
+            <span class="item-price">$22</span>
+        </div>
+        <div class="list-item" data-description="Pan focaccia, aceite de oliva y vinagre balsámico." data-image="ENTRADAS/02.jpg">
+            <span class="item-name">Pan Focaccia</span>
+            <span class="item-price">$13</span>
+        </div>
+        <div class="list-item" data-description="Salteados con salsa blanca, mozzarella y stracciatella. Acompañado de focaccia." data-image="ENTRADAS/03.jpg" data-chef="true">
+            <span class="item-name">Champiñón al horno</span>
+            <span class="item-price">$25</span>
+        </div>
+        <div class="list-item" data-description="Mix de lechuga, tomate cherry, nuez, parmesano, burrata fresca." data-image="ENTRADAS/04.jpg">
+            <span class="item-name">A mi madre</span>
+            <span class="item-price">$35</span>
+        </div>
+        <div class="list-item" data-description="Queso provolone, mozzarella fundido en hierro, nueces, tomate cherry y pesto. Acompañado de focaccia." data-image="ENTRADAS/05.jpg">
+            <span class="item-name">Ricordi</span>
+            <span class="item-price">$25</span>
+        </div>
+    </main>
+
+    <!-- Pantalla de pizzas -->
+    <main class="center-container hidden" id="pizzas-screen">
+        <div class="list-item" data-description="Mozzarella, serrano, rúgula, albahaca, parmesano, burrata fresca, pesto." data-image="" data-chef="true">
+            <span class="item-name">Mil amores</span>
+            <span class="item-price">$68</span>
+        </div>
+        <div class="list-item" data-description="Mozzarella, salami, chorizo español, peperoni, queso azul, parmesano, pimienta roja." data-image="">
+            <span class="item-name">Diavola picante</span>
+            <span class="item-price">$58</span>
+        </div>
+        <div class="list-item" data-description="Extra mozzarella, extra peperoni, parmesano, pimienta." data-image="">
+            <span class="item-name">Peperoni</span>
+            <span class="item-price">$45</span>
+        </div>
+        <div class="list-item" data-description="Mozzarella, piña oro miel, jamón York, mermelada de piña, cacao en polvo." data-image="">
+            <span class="item-name">Caramella</span>
+            <span class="item-price">$50</span>
+        </div>
+        <div class="list-item" data-description="Queso mozzarella, provolone, gouda, azul, queso de cabra, parmesano." data-image="">
+            <span class="item-name">La cabra</span>
+            <span class="item-price">$48</span>
+        </div>
+        <div class="list-item" data-description="Extra de queso, extra de peperoni, piña oro miel, parmesano." data-image="">
+            <span class="item-name">Peperoni piña</span>
+            <span class="item-price">$50</span>
+        </div>
+        <div class="list-item" data-description="Mozzarella, salsa blanca, extra tocineta, extra parmesano." data-image="">
+            <span class="item-name">Carbonara</span>
+            <span class="item-price">$52</span>
+        </div>
+        <div class="list-item" data-description="Mozzarella, maduro guayabo, tocineta, parmesano." data-image="">
+            <span class="item-name">Matureo e panceta</span>
+            <span class="item-price">$51</span>
+        </div>
+        <div class="list-item" data-description="Mozzarella, serrano, rúgula, albahaca, durazno, parmesano, stracciatella." data-image="">
+            <span class="item-name">Fior Serrana</span>
+            <span class="item-price">$65</span>
+        </div>
+        <div class="list-item" data-description="Mozzarella, pollo, champiñón, miel, parmesano, albahaca." data-image="">
+            <span class="item-name">Al canto e funghi</span>
+            <span class="item-price">$55</span>
+        </div>
+    </main>
+
+    <!-- Pantalla de Olivia Restaurante -->
+    <main class="center-container hidden" id="olivia-restaurante-screen">
+        <section class="about-section">
+            <h2 class="section-title">¿Quiénes somos?</h2>
+            <p class="section-text">
+                Olivia Restaurante es un espacio dedicado a la alta gastronomía, donde cada plato cuenta una historia y cada detalle está pensado para ofrecer una experiencia inolvidable.
+            </p>
+        </section>
+        <section class="history-section">
+            <h2 class="section-title">Nuestra historia</h2>
+            <p class="section-text">
+                Fundado en 2023, Olivia Restaurante combina tradición y modernidad en un ambiente sofisticado. Nuestro equipo de chefs trabaja con ingredientes frescos y de la más alta calidad para crear platos que deleitan los sentidos.
+            </p>
+        </section>
+    </main>
+    <main class="center-container hidden" id="reservas-screen">
+        <h2 class="section-title">RESERVAS</h2>
+        <div class="reserve-card">
+            <form id="reserve-form" class="reserve-form" autocomplete="off">
+                <div class="reserve-grid">
+                    <label class="reserve-field">
+                        <span>Nombre</span>
+                        <input type="text" id="res-name" placeholder="Tu nombre" required>
+                    </label>
+                    <label class="reserve-field">
+                        <span>Fecha</span>
+                        <input type="date" id="res-date" required>
+                    </label>
+                    <label class="reserve-field">
+                        <span>Hora</span>
+                        <input type="time" id="res-time" required>
+                    </label>
+                    <label class="reserve-field">
+                        <span>Personas</span>
+                        <input type="number" id="res-people" min="1" max="20" value="2" required>
+                    </label>
+                </div>
+                <label class="reserve-field reserve-notes">
+                    <span>Notas (opcional)</span>
+                    <textarea id="res-notes" rows="2" placeholder="Preferencias, alergias, ocasión especial..."></textarea>
+                </label>
+                <button type="submit" class="reserve-button">Reservar por WhatsApp (DEMO)</button>
+            </form>
+            <p class="reserve-hint">Se abrirá WhatsApp con un mensaje prellenado para confirmar tu reserva.</p>
+        </div>
+    </main>
+    <main class="center-container hidden" id="ubicacion-screen">
+        <h2 class="section-title">UBICACION</h2>
+        <div class="map-card">
+            <div class="map-frame">
+                <iframe
+                    id="ubicacion-map"
+                    title="Mapa de ubicación"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                    src="about:blank">
+                </iframe>
+            </div>
+            <a class="map-link" href="https://maps.app.goo.gl/vPn1fK3xwv6eXALS9" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="Detalle del producto">
+        <div class="modal-content">
+            <span class="close-button" id="close-modal" role="button" aria-label="Cerrar" tabindex="0">&times;</span>
+            <div class="modal-image-container" id="modal-image-container">
+                <img id="modal-image" src="" alt="Imagen del producto">
+            </div>
+            <div class="demo-placeholder hidden" id="demo-placeholder">DEMO</div>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    <!-- Footer global -->
+    <footer class="site-footer" aria-label="Marca">
+        <span>BITXON systems</span>
+    </footer>
+
+    <!-- Floating Chat Bubble and Panel -->
+    <button id="chat-bubble" class="chat-bubble" aria-label="Asistente" title="Asistente">💬</button>
+    <section id="chat-panel" class="chat-panel hidden" aria-label="Asistente virtual">
+        <header class="chat-header">
+            <span>Asistente</span>
+            <button id="chat-close" class="chat-close" aria-label="Cerrar">×</button>
+        </header>
+        <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+            <input id="chat-input" class="chat-input" type="text" placeholder="Pregunta sobre reservas, ubicación, horarios..." />
+            <button id="chat-send" class="chat-send" type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
